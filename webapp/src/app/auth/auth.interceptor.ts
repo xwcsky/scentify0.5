@@ -8,9 +8,8 @@ export class AuthInterceptor implements HttpInterceptor {
   constructor(private authService: AuthService) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler) {
-    // czekamy na token, zanim wyślemy request
     return this.authService.token$.pipe(
-      first(), // pobiera aktualną wartość i kończy obserwację
+      first(),
       switchMap(token => {
         const clonedReq = token
           ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })

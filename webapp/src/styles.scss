@@ -1,8 +1,18 @@
 @use 'swiper/css';
 @use 'swiper/css/navigation';
 @use 'swiper/css/pagination';
+@use '@angular/material' as mat;
 
 html, body {
   background: #CCC;
   font-family: "Zalando Sans Expanded", sans-serif;
+}
+
+html {
+  color-scheme: light dark;
+  @include mat.theme((
+    color: mat.$azure-palette,
+    typography: "Zalando Sans Expanded",
+    density: 0
+  ));
 }
