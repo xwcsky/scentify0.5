@@ -1,9 +1,113 @@
-<footer style="margin-top: 50px; padding: 20px; text-align: center; font-size: 12px; color: #666; border-top: 1px solid #ccc;">
-  <p><strong>Scentify Consulting</strong></p>
-  <p>📍 ul. Św. Ducha 12/3, 87-100 Toruń</p>
-  <p>✉️ kontakt@twojadomena.pl | 📞 +48 123 456 789</p>
-  <p>
-    <a href="#">Regulamin Usług</a> | 
-    <a href="#">Polityka Prywatności</a>
-  </p>
-</footer>
+<div class="vendx-theme">
+  
+  <!-- EKRAN STARTOWY -->
+  <header class="hero-section">
+    <div class="hero-content">
+      <h1 class="brand-title animate-up delay-1">V E N D X</h1>
+      <p class="brand-subtitle animate-up delay-2">INNOWACYJNE TECHNOLOGIE VENDINGOWE</p>
+    </div>
+    
+    <div class="scroll-indicator animate-up delay-3">
+      <p>Poznaj nasze usługi</p>
+      <span class="arrow">↓</span>
+    </div>
+  </header>
+
+  <div class="content-wrapper">
+    
+    <!-- SEKCJA Z MAPĄ (Nowy Sącz) -->
+    <section class="content-section map-section">
+      <h2>Odwiedź nasze Studio</h2>
+      <p class="section-desc">Zapraszamy na osobiste konsultacje w sercu Nowego Sącza.</p>
+      
+      <div class="map-container">
+        <!-- Mapa wyśrodkowana z pinezką na ul. Św. Ducha 11, Nowy Sącz -->
+        <iframe 
+          src="https://maps.google.com/maps?q=ul.%20%C5%9Aw.%20Ducha%2011%2C%20Nowy%20S%C4%85cz&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+          width="100%" 
+          height="350" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      
+      <div class="address-details">
+        <p>📍 <strong>Adres:</strong> ul. Św. Ducha 11, 33-300 Nowy Sącz (Małopolska)</p>
+        <p>✉️ <strong>Kontakt:</strong> hello@vendx.pl | 📞 +48 600 673 730</p>
+      </div>
+    </section>
+
+    <!-- ZALETY USŁUGI PERFUMERYJNEJ -->
+    <section class="content-section advantages-section">
+      <h2>Sztuka Doboru Zapachu</h2>
+      <div class="advantages-grid">
+        <div class="adv-card">
+          <div class="adv-icon">🧠</div>
+          <h3>Profilowanie Osobowości</h3>
+          <p>Analizujemy Twój styl życia i temperament, by znaleźć zapach, który stanie się Twoją niewidzialną wizytówką.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon">🧪</div>
+          <h3>Testy na Skórze</h3>
+          <p>Sprawdzamy, jak wyselekcjonowane nuty zapachowe reagują z naturalnym pH Twojej skóry na przestrzeni czasu.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon">💎</div>
+          <h3>Kolekcja Premium</h3>
+          <p>Otrzymujesz dostęp do niszowych, ekskluzywnych kompozycji, niedostępnych w popularnych perfumeriach.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WYBÓR TERMINU I PŁATNOŚĆ -->
+    <section class="content-section checkout-section">
+      <h2>Zarezerwuj Konsultację</h2>
+      <p class="section-desc">Wybierz dogodny termin i opłać wizytę z góry.</p>
+      
+      <div class="booking-card">
+        
+        <!-- WYBÓR DATY -->
+        <div class="date-selection">
+          <label for="appointment-date">Wybierz termin wizyty:</label>
+          <select id="appointment-date" class="date-picker">
+            <option value="" disabled selected>Rozwiń, aby wybrać datę...</option>
+            <option value="1">Wtorek, 10:00 (Św. Ducha 11)</option>
+            <option value="2">Środa, 16:30 (Św. Ducha 11)</option>
+            <option value="3">Czwartek, 12:00 (Św. Ducha 11)</option>
+            <option value="4">Piątek, 15:00 (Św. Ducha 11)</option>
+          </select>
+        </div>
+
+        <div class="booking-info">
+          <p><strong>Czas trwania:</strong> <span>45 minut</span></p>
+          <p><strong>Cena usługi:</strong> <span>149,00 PLN</span></p>
+        </div>
+
+        <div class="payment-container">
+          <app-apple-pay-button
+            *ngIf="system === OSType.iOS"
+            [scentId]="serviceId"
+            [deviceId]="deviceId"
+            [quantity]="quantity">
+          </app-apple-pay-button>
+
+          <app-google-pay-button
+            *ngIf="system === OSType.Android || system === OSType.Other"
+            [price]="'149.00'">
+          </app-google-pay-button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOPKA -->
+    <footer class="legal-footer">
+      <p><strong>VENDX Sp. z o.o.</strong> © 2026</p>
+      <div class="footer-links">
+        <a href="#">Regulamin Świadczenia Usług</a> | 
+        <a href="#">Polityka Prywatności</a>
+      </div>
+    </footer>
+  </div>
+</div>
