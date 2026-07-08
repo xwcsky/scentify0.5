@@ -1,111 +1,120 @@
 <div class="vendx-theme">
   
-  <!-- EKRAN STARTOWY -->
+  <div class="bg-glow glow-top-left"></div>
+  <div class="bg-glow glow-bottom-right"></div>
+
   <header class="hero-section">
     <div class="hero-content">
       <h1 class="brand-title animate-up delay-1">V E N D X</h1>
-      <p class="brand-subtitle animate-up delay-2">INNOWACYJNE TECHNOLOGIE VENDINGOWE</p>
+      <p class="brand-subtitle animate-up delay-2">KUP KOD PRZEDPŁACONY DO AUTOMATU</p>
     </div>
     
     <div class="scroll-indicator animate-up delay-3">
-      <p>Poznaj nasze usługi</p>
+      <p>Wybierz pakiet</p>
       <span class="arrow">↓</span>
     </div>
   </header>
 
   <div class="content-wrapper">
     
-    <!-- SEKCJA Z MAPĄ (Nowy Sącz) -->
-    <section class="content-section map-section">
-      <h2>Odwiedź nasze Studio</h2>
-      <p class="section-desc">Zapraszamy na osobiste konsultacje w sercu Nowego Sącza.</p>
-      
-      <div class="map-container">
-        <!-- Mapa wyśrodkowana z pinezką na ul. Św. Ducha 11, Nowy Sącz -->
-        <iframe 
-          src="https://maps.google.com/maps?q=ul.%20%C5%9Aw.%20Ducha%2011%2C%20Nowy%20S%C4%85cz&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-          width="100%" 
-          height="350" 
-          style="border:0;" 
-          allowfullscreen="" 
-          loading="lazy" 
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
-      
-      <div class="address-details">
-        <p>📍 <strong>Adres:</strong> ul. Św. Ducha 11, 33-300 Nowy Sącz (Małopolska)</p>
-        <p>✉️ <strong>Kontakt:</strong> hello@vendx.pl | 📞 +48 600 673 730</p>
-      </div>
-    </section>
-
-    <!-- ZALETY USŁUGI PERFUMERYJNEJ -->
     <section class="content-section advantages-section">
-      <h2>Sztuka Doboru Zapachu</h2>
+      <h2>Jak to działa?</h2>
       <div class="advantages-grid">
         <div class="adv-card">
-          <div class="adv-icon">🧠</div>
-          <h3>Profilowanie Osobowości</h3>
-          <p>Analizujemy Twój styl życia i temperament, by znaleźć zapach, który stanie się Twoją niewidzialną wizytówką.</p>
+          <div class="adv-icon">1️⃣</div>
+          <h3>Wybierz Pakiet</h3>
+          <p>Określ, ile dozowań perfum chcesz kupić. Im większy pakiet, tym lepsza cena.</p>
         </div>
         <div class="adv-card">
-          <div class="adv-icon">🧪</div>
-          <h3>Testy na Skórze</h3>
-          <p>Sprawdzamy, jak wyselekcjonowane nuty zapachowe reagują z naturalnym pH Twojej skóry na przestrzeni czasu.</p>
+          <div class="adv-icon">2️⃣</div>
+          <h3>Podaj E-mail</h3>
+          <p>Wpisz swój adres, a kod oraz dowód płatności wyślemy natychmiast na Twoją skrzynkę.</p>
         </div>
         <div class="adv-card">
-          <div class="adv-icon">💎</div>
-          <h3>Kolekcja Premium</h3>
-          <p>Otrzymujesz dostęp do niszowych, ekskluzywnych kompozycji, niedostępnych w popularnych perfumeriach.</p>
+          <div class="adv-icon">3️⃣</div>
+          <h3>Odbierz Kod</h3>
+          <p>Po opłaceniu zamówienia kod pojawi się na ekranie. Wpisz go na dowolnym automacie Scentify.</p>
         </div>
       </div>
     </section>
 
-    <!-- WYBÓR TERMINU I PŁATNOŚĆ -->
     <section class="content-section checkout-section">
-      <h2>Zarezerwuj Konsultację</h2>
-      <p class="section-desc">Wybierz dogodny termin i opłać wizytę z góry.</p>
       
-      <div class="booking-card">
+      <div *ngIf="!generatedCode && !isGenerating">
+        <h2>Wybierz swój pakiet</h2>
+        <p class="section-desc">Kup kod teraz, wykorzystaj w dowolnym automacie.</p>
         
-        <!-- WYBÓR DATY -->
-        <div class="date-selection">
-          <label for="appointment-date">Wybierz termin wizyty:</label>
-          <select id="appointment-date" class="date-picker">
-            <option value="" disabled selected>Rozwiń, aby wybrać datę...</option>
-            <option value="1">Wtorek, 10:00 (Św. Ducha 11)</option>
-            <option value="2">Środa, 16:30 (Św. Ducha 11)</option>
-            <option value="3">Czwartek, 12:00 (Św. Ducha 11)</option>
-            <option value="4">Piątek, 15:00 (Św. Ducha 11)</option>
-          </select>
-        </div>
+        <div class="booking-card">
+          
+          <div class="date-selection">
+            <label for="package-selection">Wybierz ilość dozowań:</label>
+            <select id="package-selection" class="date-picker" (change)="onPackageSelect($event)">
+              <option value="15.00" selected>1 Dozowanie - 15,00 PLN</option>
+              <option value="35.00">3 Dozowania - 35,00 PLN</option>
+              <option value="50.00">5 Dozowań - 50,00 PLN</option>
+            </select>
+          </div>
 
-        <div class="booking-info">
-          <p><strong>Czas trwania:</strong> <span>45 minut</span></p>
-          <p><strong>Cena usługi:</strong> <span>149,00 PLN</span></p>
-        </div>
+          <div class="email-selection">
+            <label for="user-email">Adres e-mail do wysyłki kodu:</label>
+            <input type="email" id="user-email" class="email-input" [(ngModel)]="userEmail" placeholder="twoj@email.pl" autocomplete="email">
+            <small *ngIf="!isEmailValid && userEmail.length > 0" class="error-text">Wpisz poprawny format adresu e-mail</small>
+          </div>
 
-        <div class="payment-container">
-          <app-apple-pay-button
-            *ngIf="system === OSType.iOS"
-            [scentId]="serviceId"
-            [deviceId]="deviceId"
-            [quantity]="quantity">
-          </app-apple-pay-button>
+          <div class="booking-info">
+            <p><strong>Do zapłaty:</strong> <span style="font-size: 1.5rem; font-weight: bold; color: #c9a050;">{{ currentPrice }} PLN</span></p>
+          </div>
 
-          <app-google-pay-button
-            *ngIf="system === OSType.Android || system === OSType.Other"
-            [price]="'149.00'">
-          </app-google-pay-button>
+          <div class="payment-container">
+            <p *ngIf="!isEmailValid" class="payment-lock">Wpisz e-mail, aby odblokować płatność</p>
+            
+            <ng-container *ngIf="isEmailValid">
+              <app-apple-pay-button
+                *ngIf="system === OSType.iOS"
+                [scentId]="'prepaid'"
+                [deviceId]="'web'"
+                [quantity]="1"
+                (click)="onPaymentSuccess()">
+              </app-apple-pay-button>
+
+              <app-google-pay-button
+                *ngIf="system === OSType.Android || system === OSType.Other"
+                [price]="currentPrice"
+                (paymentSuccess)="onPaymentSuccess($event)">
+              </app-google-pay-button>
+            </ng-container>
+          </div>
+
         </div>
       </div>
+
+      <div *ngIf="isGenerating" style="padding: 40px;">
+        <h3 style="color: #c9a050;">Generowanie Twojego kodu...</h3>
+      </div>
+
+      <div *ngIf="generatedCode" class="booking-card" style="text-align: center; border-color: #c9a050;">
+        <h2 style="color: #fff; margin-bottom: 5px;">Transakcja Zakończona</h2>
+        <p style="color: #aaa; margin-bottom: 25px;">Twój kod przedpłacony na {{ currentQuantity }} użyć to:</p>
+        
+        <div class="success-code-box">
+          {{ generatedCode }}
+        </div>
+        
+        <p style="margin-top: 25px; font-size: 0.95rem; color: #ccc;">
+          Wysłaliśmy kopię kodu na adres:<br>
+          <strong style="color: #fff;">{{ userEmail }}</strong>
+        </p>
+        
+        <p class="timer-text">Ekran odświeży się automatycznie za: <strong>{{ countdown }}s</strong></p>
+        <button class="reset-btn" (click)="resetForm()">Kup kolejny kod</button>
+      </div>
+
     </section>
 
-    <!-- STOPKA -->
     <footer class="legal-footer">
       <p><strong>VENDX Sp. z o.o.</strong> © 2026</p>
       <div class="footer-links">
-        <a href="#">Regulamin Świadczenia Usług</a> | 
+        <a href="#">Regulamin Sklepu</a> | 
         <a href="#">Polityka Prywatności</a>
       </div>
     </footer>
