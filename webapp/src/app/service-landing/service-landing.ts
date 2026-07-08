@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; // 👈 IMPORT POTRZEBNY DO POLA E-MAIL
+import { FormsModule } from '@angular/forms'; 
 import { ApplePayButtonComponent } from '../payment/components/apple-pay-button/apple-pay-button.component';
 import { GooglePayButtonComponent } from '../payment/components/google-pay-button/google-pay-button.component';
 import { OSType } from '../common/model/enums'; 
@@ -9,7 +9,7 @@ import { DiscountsApiService } from '../admin/services/discounts-api.service';
 @Component({
   selector: 'app-service-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, ApplePayButtonComponent, GooglePayButtonComponent], // 👈 DODANY FormsModule
+  imports: [CommonModule, FormsModule, ApplePayButtonComponent, GooglePayButtonComponent], 
   templateUrl: './service-landing.html',
   styleUrls: ['./service-landing.scss']
 })
@@ -20,12 +20,10 @@ export class ServiceLandingComponent implements OnInit, OnDestroy {
   system: OSType | undefined;
   protected readonly OSType = OSType; 
 
-  // Nowe zmienne dla formularza i logiki sukcesu
   userEmail: string = '';
   generatedCode: string | null = null;
   isGenerating: boolean = false;
 
-  // Zmienne dla licznika czasu
   countdown: number = 30;
   private timerInterval: any;
 
@@ -38,12 +36,10 @@ export class ServiceLandingComponent implements OnInit, OnDestroy {
     this.system = this.detectMobileOS();
   }
 
-  // Czyścimy licznik, jeśli użytkownik wyjdzie ze strony w trakcie odliczania
   ngOnDestroy(): void {
     this.clearTimer();
   }
 
-  // Sprawdza, czy wpisano poprawny e-mail (zawiera @ i kropkę)
   get isEmailValid(): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.userEmail);
   }
@@ -73,11 +69,15 @@ export class ServiceLandingComponent implements OnInit, OnDestroy {
           this.generatedCode = newCodeName;
           this.isGenerating = false;
           
-          // 🔥 TUTAJ W PRZYSZŁOŚCI WYŚLESZ MAILA PRZEZ BACKEND 🔥
-          // Np: this.ordersApi.sendCodeToEmail(this.userEmail, newCodeName).subscribe();
+          this.discountsApi.sendCodeToEmail(this.userEmail, newCodeName, this.currentQuantity)
+            .subscribe({
+              next: () => console.log('Mail z kodem wysłany sukcesem!'),
+              error: (err) => console.error('Błąd wysyłki maila (ale kod się wygenerował):', err)
+            });
+
           console.log(`Symulacja: Wysłano e-mail z kodem ${newCodeName} na adres: ${this.userEmail}`);
 
-          this.startTimer(); // Uruchamiamy odliczanie 30 sekund
+          this.startTimer();
           this.cdr.detectChanges();
        },
        error: (err) => {
@@ -88,7 +88,6 @@ export class ServiceLandingComponent implements OnInit, OnDestroy {
     });
   }
 
-  // Logika odliczania 30s
   startTimer(): void {
     this.countdown = 30;
     this.timerInterval = setInterval(() => {
@@ -97,7 +96,7 @@ export class ServiceLandingComponent implements OnInit, OnDestroy {
         this.resetForm();
       }
       this.cdr.detectChanges();
-    }, 1000); // Co 1 sekundę
+    }, 1000); 
   }
 
   clearTimer(): void {
@@ -106,7 +105,6 @@ export class ServiceLandingComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Ręczny (lub automatyczny) reset ekranu do stanu początkowego
   resetForm(): void {
     this.clearTimer();
     this.generatedCode = null;
@@ -115,7 +113,6 @@ export class ServiceLandingComponent implements OnInit, OnDestroy {
     this.currentPrice = '15.00';
     this.currentQuantity = 1;
     
-    // Przewiń płynnie na górę (opcjonalne, fajny efekt)
     window.scrollTo({ top: 0, behavior: 'smooth' });
     this.cdr.detectChanges();
   }

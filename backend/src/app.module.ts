@@ -12,6 +12,7 @@ import { DiscountsModule } from './discounts/discounts.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { DevicesModule } from './devices/devices.module';
+import { MailModule } from './mail/mail.module';
 
 @Module({
   imports: [
@@ -29,7 +30,8 @@ import { DevicesModule } from './devices/devices.module';
     ConfigModule.forRoot({
       isGlobal: true, 
   }),
-    DevicesModule],
+    DevicesModule,
+    MailModule],
   controllers: [AppController],
   providers: [AppService],
 })
