@@ -38,6 +38,45 @@
       </div>
     </section>
 
+    <section class="content-section inspiration-section">
+      <h2>Dlaczego warto mieć kod?</h2>
+      <p class="section-desc">Zapewnij sobie i bliskim dostęp do świata perfum premium.</p>
+      
+      <div class="inspiration-grid">
+        
+        <div class="insp-card">
+          <div class="insp-image-wrapper">
+            <div class="insp-image" style="background-image: url('assets/images/colognes/creed/aventus.jpg');"></div>
+          </div>
+          <div class="insp-content">
+            <h3>Idealne na Prezent 🎁</h3>
+            <p>Zaskocz bliską osobę oryginalnym podarunkiem. Wyślij jej kod na maila, a ona sama wybierze swój zapach w naszym automacie.</p>
+          </div>
+        </div>
+        
+        <div class="insp-card">
+          <div class="insp-image-wrapper">
+            <div class="insp-image" style="background-image: url('assets/images/colognes/pdm/layton.jpg');"></div>
+          </div>
+          <div class="insp-content">
+            <h3>Warto mieć zapas 🛡️</h3>
+            <p>Nigdy nie wiesz, kiedy będziesz potrzebować odświeżenia przed spotkaniem. Pakiety na 3 i 5 dozowań nigdy się nie przeterminowują!</p>
+          </div>
+        </div>
+
+        <div class="insp-card">
+          <div class="insp-image-wrapper">
+            <div class="insp-image" style="background-image: url('assets/images/colognes/hugo_boss/boss_bottled_elixir.jpg');"></div>
+          </div>
+          <div class="insp-content">
+            <h3>Odkrywaj Nowości 🧪</h3>
+            <p>Nasz asortyment stale ewoluuje. Z kodem w kieszeni zawsze masz możliwość przetestowania najgorętszych nowości bez kupowania całego flakonu.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <section class="content-section checkout-section">
       
       <div *ngIf="!generatedCode && !isGenerating">
@@ -99,7 +138,7 @@
         <div class="success-code-box">
           {{ generatedCode }}
         </div>
-        
+                                                                                      
         <p style="margin-top: 25px; font-size: 0.95rem; color: #ccc;">
           Wysłaliśmy kopię kodu na adres:<br>
           <strong style="color: #fff;">{{ userEmail }}</strong>

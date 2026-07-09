@@ -325,3 +325,76 @@
   background-color: #111;
   color: #fff;
 }
+
+/* --- KAFELKI Z INSPIRACJAMI (Żywe kolory) --- */
+.inspiration-section {
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.insp-card {
+  background-color: #0f0f0f;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #222;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Magia po najechaniu myszką */
+.insp-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(201, 160, 80, 0.15); /* Subtelna złota poświata z zewnątrz */
+  border-color: #444;
+}
+
+/* Kontener ucinający wystające powiększone zdjęcie */
+.insp-image-wrapper {
+  overflow: hidden;
+  height: 220px;
+  border-bottom: 1px solid #222;
+}
+
+/* Główne zdjęcie perfum */
+.insp-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Bardzo gładka animacja */
+}
+
+/* Przybliżenie (zoom) zdjęcia po najechaniu na kafel */
+.insp-card:hover .insp-image {
+  transform: scale(1.1);
+}
+
+.insp-content {
+  padding: 25px 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.insp-content h3 {
+  font-size: 1.15rem;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.insp-content p {
+  color: #888;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
