@@ -1,7 +1,7 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core'; import { ColognesListComponent } from '../../components/colognes-list/colognes-list.component';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core'; import { ColognesListComponent } from '../../shared/colognes-list/colognes-list.component';
 import { AuthService } from '../../../auth/auth.service'; import { QRCodeComponent } from 'angularx-qrcode';
 import { ConfigurationService } from '../../../common/services/configuration.service';
-import { BreadcrumbsComponent } from '../../../breadcrumbs/breadcrumbs'; 
+import { BreadcrumbsComponent } from '../../../breadcrumbs/breadcrumbs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ColognesApiService } from '../../services/colognes-api.service';
@@ -14,28 +14,28 @@ import { Router } from '@angular/router';
       standalone: true,
       imports: [ColognesListComponent, QRCodeComponent, BreadcrumbsComponent, FormsModule, CommonModule],
       templateUrl: './shop.component.html', styleUrl: './shop.component.scss' }
-        
+
       ) export class ShopComponent implements OnInit, OnDestroy { cologneId: string | undefined; payConfirmed: boolean = false;
 
         quantity: number = 1;
-        deviceId = 'test-device-01'; 
-        dispensing = false; 
+        deviceId = 'test-device-01';
+        dispensing = false;
         private socketSub: any;
 
          constructor(
           private router: Router,
           public authService: AuthService,
           private socketService: SocketService,
-          private apiService: ColognesApiService, 
+          private apiService: ColognesApiService,
           private ordersApiService: OrdersApiService,
           private cdr: ChangeDetectorRef
         )
-          { } logout(): void { this.authService.logout(); } 
+          { } logout(): void { this.authService.logout(); }
 
           ngOnInit() {
             // 👇 1. Kiosk dołącza do nasłuchiwania na swoje zdarzenia
             this.socketService.joinDeviceRoom(this.deviceId);
-        
+
             // 👇 2. Czekamy na sygnał "START_PUMP" (czyli opłacono)
             this.socketSub = this.socketService.onPumpCommand().subscribe((data) => {
                console.log('🎉 Kiosk odebrał płatność! Wydawanie...', data);
@@ -51,7 +51,7 @@ import { Router } from '@angular/router';
             this.dispensing = true; // Możesz użyć tego w HTML żeby pokazać inny ekran
             this.qrReady = false;   // Ukryj QR
             this.cdr.detectChanges();
-        
+
             // Po 5 sekundach (czas na "psiknięcie") wracamy do wygaszacza
             setTimeout(() => {
               this.dispensing = false;   // Ukryj "Dziękujemy"
@@ -61,12 +61,12 @@ import { Router } from '@angular/router';
               this.discountCode = '';    // Wyczyść wpisany kod
               this.discountPercent = 0;  // Reset zniżki
               this.qrData = '';          // Wyczyść dane QR
-              
+
               // 👇 Wymuś odświeżenie widoku, żeby Angular "zauważył" reset
               this.cdr.detectChanges();            }, 5000);
           }
 
-          setCologneId(cologneId: string | undefined): void { this.cologneId = cologneId; } 
+          setCologneId(cologneId: string | undefined): void { this.cologneId = cologneId; }
 
           showPaymentStep = false;
 
@@ -75,7 +75,7 @@ import { Router } from '@angular/router';
 
             this.payConfirmed = true;
             this.showPaymentStep = true;
-         
+
             this.generateQr();
           }
 
@@ -96,7 +96,7 @@ import { Router } from '@angular/router';
           onBreadcrumbClick(url: string) {
             this.resetPaymentState();
             this.payConfirmed = false;
-          } 
+          }
             discountCode = '';
             discountPercent = 0;
             qrReady = false;
@@ -104,13 +104,13 @@ import { Router } from '@angular/router';
 
             applyDiscount() {
               if (!this.discountCode) return;
-          
+
               this.apiService.validateDiscount(this.discountCode).subscribe({
                 next: (res) => {
                   // Backend potwierdził kod
                   this.discountPercent = res.percent;
                   console.log(`Kod poprawny: ${res.code}, Zniżka: ${res.percent}%`);
-                  
+
                   // Jeśli 100%, odświeżamy widok (QR zniknie, bo obsłużymy to inaczej)
                   if (this.discountPercent === 100) {
                      this.quantity = 1; // Reset ilości lub zostaw jak chcesz
@@ -128,28 +128,28 @@ import { Router } from '@angular/router';
                 }
               });
             }
-             
+
 
              generateQr() {
               this.qrReady = false;
               this.qrData = '';
-          
+
               const baseUrl = ConfigurationService.getHostUrl() + '/payment/pay';
               const scentId = this.cologneId;
               const deviceId = 'test-device-01'; // Tymczasowo na sztywno
               const quantity = this.quantity;
-          
+
               // Budujemy pełny URL
               let finalUrl = `${baseUrl}?scentId=${scentId}&deviceId=${deviceId}&quantity=${quantity}`;
-          
+
               if (this.discountPercent > 0) {
                 finalUrl += `&discountCode=${this.discountCode}`;
              }
-              
+
                 this.qrData = finalUrl;
                 this.qrReady = true;
                 console.log('Wygenerowano QR dla URL:', this.qrData);
-              
+
             }
 
              resetPaymentState() {
@@ -162,17 +162,17 @@ import { Router } from '@angular/router';
                this.quantity = 1;
              }
 
-             
+
              adminFreeDispense() {
               if (!this.cologneId) return;
-            
+
               const orderData = {
                 scentId: this.cologneId,
                 deviceId: 'test-device-01',
                 quantity: this.quantity,
                 discountCode: this.discountCode // Przekazujemy kod
               };
-            
+
               // Używamy serwisu orders-api (musisz go wstrzyknąć w konstruktorze)
               this.ordersApiService.createOrder(orderData).subscribe({
                 next: (res: any) => {
@@ -184,6 +184,6 @@ import { Router } from '@angular/router';
                 error: (err: any) => alert('Błąd: ' + err.message)
               });
             }
-             
-             
+
+
            readonly ConfigurationService = ConfigurationService; }
