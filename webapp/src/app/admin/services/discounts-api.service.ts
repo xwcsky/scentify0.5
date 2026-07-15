@@ -42,4 +42,10 @@ export class DiscountsApiService {
   delete(id: string): Observable<void> {
     return this.http.delete<void>(`${this.API_URL}/${id}`);
   }
+
+  sendCodeToEmail(email: string, code: string, quantity: number): Observable<any> {
+    const baseUrl = ConfigurationService.getApiUrl(); 
+    
+    return this.http.post(`${baseUrl}/mail/send-code`, { email, code, quantity });
+  }
 }
