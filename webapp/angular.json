@@ -63,8 +63,8 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
-              "baseHref": "/scentify/",
-              "deployUrl": "/scentify/",
+              "baseHref": "/",
+              "deployUrl": "/",
               "optimization": true,
               "extractLicenses": true,
               "sourceMap": false

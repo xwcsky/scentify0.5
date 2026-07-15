@@ -6,7 +6,7 @@ import { AdminComponent } from './admin/views/admin/admin.component';
 import { PayComponent } from './payment/views/pay.component/pay.component';
 import { ConfirmComponent } from './payment/views/confirm.component/confirm.component';
 import { ErrorComponent } from './payment/views/error.component/error.component';
-import { ScreensaverComponent } from './screensaver/screensaver'; 
+import { ScreensaverComponent } from './screensaver/screensaver';
 import { DashboardComponent } from './admin/dashboard/dashboard';
 import { CouponsComponent } from './admin/coupons/coupons';
 import { DevicesComponent } from './admin/devices/devices';
@@ -15,20 +15,22 @@ import { ServiceLandingComponent } from './service-landing/service-landing';
 
 export const routes: Routes = [
   // --- STREFY PUBLICZNE (Dostępne dla każdego) ---
-  
+
   // Nasz fake sklep
-  { path: '', component: ServiceLandingComponent, pathMatch: 'full', data: { breadcrumb: 'Konsultacja Olfaktoryczna' } },
-  // 1. Ekran startowy 
-  { path: 'shop', component: ShopComponent, data: { breadcrumb: 'Sklep' } },
-  
+  { path: '', redirectTo: 'shop', pathMatch: 'full'  },
+  // 1. Ekran startowy
+  { path: 'shop', component: ServiceLandingComponent, data: { breadcrumb: 'Sklep z kodami ' } },
+
+  { path: 'scentify/shop', component: ShopComponent, data: { breadcrumb: 'Sklep automatow ' } },
+
   // 2. Logowanie
-  { path: 'login', component: LoginComponent, data: { breadcrumb: 'Logowanie' } },
+  { path: 'scentify/login', component: LoginComponent, data: { breadcrumb: 'Logowanie' } },
 
   // 3. Płatności - TU BYŁ BŁĄD. Musi być 'payment/pay', żeby pasowało do linku z QR kodu
-  { path: 'payment/pay', component: PayComponent, data: { breadcrumb: 'Płatność' } },
-  { path: 'payment/confirm', component: ConfirmComponent, data: { breadcrumb: 'Potwierdzenie' } },
-  { path: 'payment/error', component: ErrorComponent, data: { breadcrumb: 'Błąd płatności' } },
-  
+  { path: 'scentify/payment/pay', component: PayComponent, data: { breadcrumb: 'Płatność' } },
+  { path: 'scentify/payment/confirm', component: ConfirmComponent, data: { breadcrumb: 'Potwierdzenie' } },
+  { path: 'scentify/payment/error', component: ErrorComponent, data: { breadcrumb: 'Błąd płatności' } },
+
   // --- STREFY CHRONIONE (Wymagają logowania) ---
   {
     path: '',
