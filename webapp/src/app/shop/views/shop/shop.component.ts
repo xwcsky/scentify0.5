@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core'; import { ColognesListComponent } from '../../shared/colognes-list/colognes-list.component';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core'; import { ColognesListComponent} from '../../components/colognes-list/colognes-list.component';
 import { AuthService } from '../../../auth/auth.service'; import { QRCodeComponent } from 'angularx-qrcode';
 import { ConfigurationService } from '../../../common/services/configuration.service';
 import { BreadcrumbsComponent } from '../../../breadcrumbs/breadcrumbs';

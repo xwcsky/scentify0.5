@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
   host: 'https://vendx.pl',
-  apiUrl: 'https://seal-app-u9fd7.ondigitalocean.app'
+  apiUrl: 'https://vendx-scentify-api-kcfya.ondigitalocean.app'
 };
